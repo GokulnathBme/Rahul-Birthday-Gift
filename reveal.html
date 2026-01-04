@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎉 Just For You</title>
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        color: white;
+        overflow: hidden;
+        padding: 0 20px;
+      }
+
+      .container {
+        text-align: center;
+        z-index: 2;
+        max-width: 420px;
+        width: 100%;
+      }
+
+      h1 {
+        font-size: clamp(1.6rem, 5vw, 2rem);
+        margin-bottom: 6px;
+      }
+
+      h2 {
+        font-size: clamp(1.1rem, 4vw, 1.3rem);
+        margin-bottom: 18px;
+        color: #ffeb3b;
+      }
+
+      .note {
+        margin: 26px 0 30px;
+        padding: 22px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: #f3e5f5;
+      }
+
+      .note p {
+        margin-bottom: 14px;
+      }
+
+      .note .signature {
+        margin-top: 18px;
+        font-size: 0.9rem;
+        color: #ffeb3b;
+      }
+
+      .cta {
+        margin-top: 20px;
+      }
+
+      .cta a {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 32px;
+        background: linear-gradient(135deg, #25d366, #1ebe5d);
+        color: #003d2d;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 0 25px rgba(37, 211, 102, 0.55);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .cta a:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 38px rgba(37, 211, 102, 0.85);
+      }
+
+      .hint {
+        margin-top: 14px;
+        font-size: 0.85rem;
+        color: #c8e6c9;
+      }
+
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="confetti"></canvas>
+
+    <div class="container">
+      <h1>🎉 Congratulations</h1>
+      <h2>You made it to the end…</h2>
+
+      <div class="note">
+        <p>
+          College gave me lessons, memories,<br />
+          and one rare gift — <b>you</b>.
+        </p>
+
+        <p>
+          You guided without forcing,<br />
+          supported without asking,<br />
+          and stood by me like blood never could.
+        </p>
+
+        <p>
+          You’re not just a senior,<br />
+          you’re my brother for life.
+        </p>
+
+        <p class="signature">
+          Happy Birthday Rahul!<br />
+          Wishing you a happy year ahead.<br />
+          This gift is small compared to what you mean to me.
+        </p>
+      </div>
+
+      <div class="cta">
+        <a id="whatsappLink" href="#" target="_blank" aria-label="Open WhatsApp">
+          💬 Click this button at last!
+        </a>
+      </div>
+
+      <div class="hint">Tap the button — don’t overthink 😒</div>
+    </div>
+
+    <script>
+      // WhatsApp link
+      const phoneNumber = "918610901995";
+      const message = "I read everything. Thank you, brother! 💛";
+
+      document.getElementById("whatsappLink").href =
+        "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+
+      /***********************
+       * 🎊 Confetti (auto-stop)
+       ***********************/
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+
+      const confetti = [];
+      for (let i = 0; i < 140; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 6 + 2,
+          d: Math.random() * 100,
+          color: `hsl(${Math.random() * 360}, 100%, 55%)`,
+          tilt: Math.random() * 10 - 10,
+          tiltAngle: Math.random() * Math.PI,
+        });
+      }
+
+      let startTime = Date.now();
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti.forEach((c) => {
+          ctx.beginPath();
+          ctx.lineWidth = c.r;
+          ctx.strokeStyle = c.color;
+          ctx.moveTo(c.x + c.tilt, c.y);
+          ctx.lineTo(c.x + c.tilt + c.r, c.y + c.r);
+          ctx.stroke();
+        });
+        update();
+      }
+
+      function update() {
+        confetti.forEach((c) => {
+          c.y += Math.cos(c.d) + 2;
+          c.x += Math.sin(c.d);
+          c.tiltAngle += 0.1;
+          c.tilt = Math.sin(c.tiltAngle) * 10;
+
+          if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+          }
+        });
+      }
+
+      function animate() {
+        draw();
+        if (Date.now() - startTime < 10000) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animate();
+      window.addEventListener("resize", resizeCanvas);
+    </script>
+  </body>
+</html>

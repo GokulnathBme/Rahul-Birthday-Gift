@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💛 A Small Test of Us</title>
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #2a0845,
+          #3f0d7a,
+          #5f2eea,
+          #a855f7,
+          #4facfe
+        );
+        background-size: 400% 400%;
+        animation: gradientFlow 14s ease infinite;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        text-align: center;
+        padding: 20px;
+        max-width: 420px;
+        width: 100%;
+      }
+
+      h1 {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+        margin-bottom: 28px;
+        line-height: 1.4;
+      }
+
+      .question {
+        font-size: clamp(1rem, 4vw, 1.15rem);
+        margin-bottom: 18px;
+        line-height: 1.6;
+      }
+
+      input {
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 10px;
+        border: none;
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+        margin-bottom: 16px;
+        outline: none;
+      }
+
+      button {
+        width: 140px;
+        height: 48px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background-color: #00e676;
+        color: #003d2d;
+        font-weight: 600;
+      }
+
+      .feedback {
+        margin-top: 12px;
+        font-size: 1.02rem;
+        display: none;
+        padding: 0 10px;
+      }
+
+      .error {
+        color: #ffe082;
+      }
+
+      .success {
+        color: #00e676;
+      }
+
+      .fade-out {
+        opacity: 0;
+        transition: opacity 0.9s ease;
+      }
+
+      .step {
+        display: none;
+      }
+
+      .step.active {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Now… let’s see how well you remember us 💭</h1>
+
+      <!-- STEP 1 -->
+      <div id="step1" class="step active">
+        <div class="question">
+          👉 Question 1<br />
+          <i>Where did we first meet?</i>
+        </div>
+
+        <input id="answer1" placeholder="Type a place…" autocomplete="off" />
+        <br />
+        <button onclick="checkStep1()">Submit</button>
+        <div id="feedback1" class="feedback"></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" class="step">
+        <div class="question">
+          👉 Question 2<br />
+          <i>What was our college bus number?</i>
+        </div>
+
+        <input
+          id="answer2"
+          placeholder="Type the number 🔢…"
+          autocomplete="off"
+        />
+        <br />
+        <button onclick="checkStep2()">Submit</button>
+        <div id="feedback2" class="feedback"></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step3" class="step">
+        <div class="question">
+          👉 Final Question<br />
+          <i>Who became your younger brother without trying?</i>
+        </div>
+
+        <input id="answer3" placeholder="Type my name 😁…" autocomplete="off" />
+        <br />
+        <button onclick="checkStep3()">Submit</button>
+        <div id="feedback3" class="feedback"></div>
+      </div>
+    </div>
+
+    <script>
+      function showStep(current, next) {
+        const currentStep = document.getElementById(current);
+        currentStep.classList.add("fade-out");
+
+        setTimeout(() => {
+          currentStep.classList.remove("active");
+          currentStep.classList.remove("fade-out");
+          document.getElementById(next).classList.add("active");
+        }, 900);
+      }
+
+      function checkStep1() {
+        const input = answer1.value.trim().toLowerCase();
+        const feedback = feedback1;
+
+        if (input === "bus") {
+          feedback.textContent = "💛 Of course you remember.";
+          feedback.className = "feedback success";
+          feedback.style.display = "block";
+          setTimeout(() => showStep("step1", "step2"), 800);
+        } else {
+          feedback.textContent = "Hmm… think again 🙂";
+          feedback.className = "feedback error";
+          feedback.style.display = "block";
+        }
+      }
+
+      function checkStep2() {
+        const input = answer2.value.trim();
+        const feedback = feedback2;
+
+        if (input === "1") {
+          feedback.textContent = "😊 Yep. That one mattered.";
+          feedback.className = "feedback success";
+          feedback.style.display = "block";
+          setTimeout(() => showStep("step2", "step3"), 800);
+        } else {
+          feedback.textContent = "Close… but not quite 😅";
+          feedback.className = "feedback error";
+          feedback.style.display = "block";
+        }
+      }
+
+      function checkStep3() {
+        const input = answer3.value.trim().toLowerCase();
+        const feedback = feedback3;
+
+        if (input === "gokulnath") {
+          feedback.textContent = "💛 Always was. Always will be.";
+          feedback.className = "feedback success";
+          feedback.style.display = "block";
+
+          setTimeout(() => {
+            window.location.href = "reveal.html";
+          }, 1200);
+        } else if (input === "gokul") {
+          feedback.textContent = "Say my full name 😁";
+          feedback.className = "feedback error";
+          feedback.style.display = "block";
+        } else {
+          feedback.textContent = "Wrong answer 😌 But you know it.";
+          feedback.className = "feedback error";
+          feedback.style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>
