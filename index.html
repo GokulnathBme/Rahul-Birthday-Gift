@@ -8,55 +8,58 @@
     <style>
       body {
         margin: 0;
-        height: 100vh;
+        min-height: 100vh;
         font-family: "Segoe UI", Arial, sans-serif;
-        background: linear-gradient(135deg, #ff512f, #dd2476, #7f00ff);
-        background-size: 300% 300%;
-        animation: gradientFlow 8s ease infinite;
+        background: linear-gradient(
+          135deg,
+          #2a0845 0%,
+          #4b1b8c 20%,
+          #6a11cb 45%,
+          #c084fc 65%,
+          #5f9cff 85%
+        );
+        background-size: 400% 400%;
+        animation: gradientFlow 14s ease infinite;
         color: white;
         overflow: hidden;
       }
 
       @keyframes gradientFlow {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
-        }
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
       }
 
       .container {
-        height: 100%;
+        min-height: 100vh;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         text-align: center;
-        padding: 24px;
+        padding: 20px;
       }
 
       h1 {
-        font-size: 2.2rem;
-        line-height: 1.4;
+        font-size: clamp(1.4rem, 5vw, 2.2rem);
+        line-height: 1.45;
         max-width: 900px;
-        margin-bottom: 45px;
+        margin-bottom: 36px;
       }
 
       .button-row {
         display: flex;
-        gap: 24px;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
       }
 
       button {
-        width: 150px;
-        height: 54px;
-        font-size: 1.05rem;
+        width: 140px;
+        height: 52px;
+        font-size: 1rem;
         border: none;
-        border-radius: 10px;
+        border-radius: 12px;
         cursor: pointer;
         font-weight: 600;
         transition: transform 0.3s ease, opacity 0.3s ease;
@@ -65,39 +68,29 @@
       #yesBtn {
         background: linear-gradient(135deg, #00e676, #1de9b6);
         color: #003d2d;
-        box-shadow: 0 0 20px rgba(0, 230, 118, 0.5);
+        box-shadow: 0 0 18px rgba(0, 230, 118, 0.55);
       }
 
       #noBtn {
         background: linear-gradient(135deg, #ff5252, #ff1744);
         color: white;
-        position: relative;
-        box-shadow: 0 0 20px rgba(255, 82, 82, 0.5);
+        box-shadow: 0 0 18px rgba(255, 82, 82, 0.55);
       }
 
       #message {
-        margin-top: 35px;
-        font-size: 1.15rem;
+        margin-top: 26px;
+        font-size: 1.05rem;
         color: #fff9c4;
         display: none;
+        padding: 0 10px;
       }
 
       @keyframes shake {
-        0% {
-          transform: translate(0);
-        }
-        25% {
-          transform: translate(-5px, 4px);
-        }
-        50% {
-          transform: translate(5px, -4px);
-        }
-        75% {
-          transform: translate(-4px, -5px);
-        }
-        100% {
-          transform: translate(0);
-        }
+        0% { transform: translate(0); }
+        25% { transform: translate(-5px, 4px); }
+        50% { transform: translate(5px, -4px); }
+        75% { transform: translate(-4px, -5px); }
+        100% { transform: translate(0); }
       }
 
       .shake {
@@ -105,17 +98,9 @@
       }
 
       @keyframes pop {
-        0% {
-          transform: scale(0.7);
-          opacity: 0;
-        }
-        60% {
-          transform: scale(1.1);
-          opacity: 1;
-        }
-        100% {
-          transform: scale(1);
-        }
+        0% { transform: scale(0.7); opacity: 0; }
+        60% { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(1); }
       }
 
       #fakeSuccess {
@@ -131,21 +116,21 @@
       }
 
       .success-text {
-        max-width: 800px;
+        max-width: 420px;
         text-align: center;
-        font-size: 1.1rem; /* small, emotional */
-        line-height: 1.7;
+        font-size: 0.95rem;
+        line-height: 1.65;
         color: #ffe082;
       }
 
       .success-text p {
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
 
       .success-text .note {
         font-size: 0.75rem;
         color: #bdbdbd;
-        margin-top: 30px;
+        margin-top: 26px;
       }
 
       .hidden {
@@ -161,7 +146,8 @@
       <div class="success-text">
         <p>
           We didn’t start as family,<br />
-          but somewhere between classes, late talks, and laughter,<br />
+          but somewhere between classes,<br />
+          late talks, and laughter —<br />
           you became one.
         </p>
 
@@ -171,22 +157,22 @@
         </p>
 
         <p>
-          Happy Birthday.<br />
-          I’m grateful for you—today and always.
+          Happy Birthday Rahul.<br />
+          I’m grateful for you — today and always.
         </p>
 
         <p class="note">
-          <i>Note: Padika 10 sec dha iruku poidum</i>
+          <i>Note: Padika 12 sec dha iruku… seekram poidum 😌</i>
         </p>
       </div>
     </div>
 
     <div class="container">
       <h1>
-        Rahuleyyy, Happy Birthday!!🎂 <br /><br />
-        Before you open your gift, <br />
-        I just want to ask one thing… <br /><br />
-        Are you ready to read something <br />
+        Happy Birthday Rahuleyyy!! 🎂<br /><br />
+        Now that you’ve opened your gift,<br />
+        I just want to ask one thing…<br /><br />
+        Are you ready to read something<br />
         straight from the heart? 💌
       </h1>
 
@@ -199,28 +185,26 @@
     </div>
 
     <script>
-      const noBtn = document.getElementById("noBtn"),
-        yesBtn = document.getElementById("yesBtn"),
-        message = document.getElementById("message"),
-        fakeSuccess = document.getElementById("fakeSuccess");
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const message = document.getElementById("message");
+      const fakeSuccess = document.getElementById("fakeSuccess");
 
-      let playfulMessages = [
+      const playfulMessages = [
         "Come on, you know this is meant for you ❤️",
         "Some bonds deserve a pause and a smile 🙂",
         "You can’t skip this one, brother.",
         "This moment matters more than you think.",
         "Alright… you win. Let’s go 💛",
       ];
-      playfulMessages.sort(() => Math.random() - 0.5);
 
-      let clickCount = 0,
-        maxClicks = playfulMessages.length,
-        roaming = false;
+      let clickCount = 0;
+      let roaming = false;
 
       setTimeout(() => yesBtn.classList.add("hidden"), 1000);
 
       function moveNoButton() {
-        if (clickCount >= maxClicks) return;
+        if (clickCount >= playfulMessages.length) return;
 
         document.body.classList.add("shake");
         setTimeout(() => document.body.classList.remove("shake"), 250);
@@ -230,10 +214,10 @@
           noBtn.style.position = "fixed";
         }
 
-        const maxX = window.innerWidth - noBtn.offsetWidth,
-          maxY = window.innerHeight - noBtn.offsetHeight;
+        const maxX = window.innerWidth - noBtn.offsetWidth - 10;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 10;
 
-        if (clickCount < maxClicks - 1) {
+        if (clickCount < playfulMessages.length - 1) {
           noBtn.style.left = `${Math.random() * maxX}px`;
           noBtn.style.top = `${Math.random() * maxY}px`;
           message.textContent = playfulMessages[clickCount];
@@ -242,7 +226,7 @@
 
         clickCount++;
 
-        if (clickCount === maxClicks) {
+        if (clickCount === playfulMessages.length) {
           noBtn.style.display = "none";
           message.style.display = "none";
           fakeSuccess.style.display = "flex";
@@ -250,12 +234,11 @@
           setTimeout(() => {
             fakeSuccess.style.display = "none";
             yesBtn.classList.remove("hidden");
-          }, 10000);
+          }, 12000);
         }
       }
 
       noBtn.addEventListener("click", moveNoButton);
-
       yesBtn.addEventListener("click", () => {
         window.location.href = "puzzle.html";
       });
